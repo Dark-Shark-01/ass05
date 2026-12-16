@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopLux - Premium Shopping Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Free shipping on orders above ₹999</span>
+                <span><i class="fas fa-undo"></i> Easy 30-day returns</span>
+                <span><i class="fas fa-shield-alt"></i> Secure payments</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <h1>Shop<span>Lux</span></h1>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for products, brands and more..." onkeyup="searchProducts()">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="header-actions">
+                    <div class="action-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </div>
+                    <div class="action-item cart-action" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Cart</span>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li class="active"><a href="#">Home</a></li>
+                <li><a href="#">Men</a></li>
+                <li><a href="#">Women</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Home & Living</a></li>
+                <li><a href="#">Beauty</a></li>
+                <li><a href="#">Sports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Grand Festive Sale</h2>
+                <p>Up to 70% off on premium brands</p>
+                <button class="btn-shop-now">Shop Now <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Pills -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-pills">
+                <button class="pill active" onclick="filterCategory('all')">All</button>
+                <button class="pill" onclick="filterCategory('electronics')">Electronics</button>
+                <button class="pill" onclick="filterCategory('fashion')">Fashion</button>
+                <button class="pill" onclick="filterCategory('home')">Home & Living</button>
+                <button class="pill" onclick="filterCategory('beauty')">Beauty</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Now</h2>
+                    <div class="sort-options">
+                        <label>Sort by:</label>
+                        <select id="sortSelect" onchange="sortProducts()">
+                            <option value="popular">Popularity</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                            <option value="rating">Rating</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here via JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> My Cart <span class="cart-count-badge" id="cartItemCount">(0)</span></h2>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="free-shipping-progress" id="freeShippingBar">
+            <p id="shippingMessage">Add ₹999 more for FREE shipping</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+            <div class="empty-icon">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything yet</p>
+            <button class="btn-primary" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i> Start Shopping
+            </button>
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+            <!-- Coupon Section -->
+            <div class="coupon-section">
+                <div class="coupon-header" onclick="toggleCouponBox()">
+                    <i class="fas fa-tag"></i>
+                    <span>Apply Coupon</span>
+                    <i class="fas fa-chevron-down" id="couponArrow"></i>
+                </div>
+                <div class="coupon-box" id="couponBox">
+                    <div class="coupon-input-group">
+                        <input type="text" id="couponInput" placeholder="Enter coupon code" class="coupon-input">
+                        <button class="btn-apply" onclick="applyCoupon()">Apply</button>
+                    </div>
+                    <p class="coupon-message" id="couponMessage"></p>
+                    <div class="available-coupons">
+                        <p>Available coupons:</p>
+                        <div class="coupon-list">
+                            <span class="coupon-chip" onclick="applyQuickCoupon('SAVE10')">SAVE10</span>
+                            <span class="coupon-chip" onclick="applyQuickCoupon('SAVE20')">SAVE20</span>
+                            <span class="coupon-chip" onclick="applyQuickCoupon('FIRST50')">FIRST50</span>
+                        </div>
+                    </div>
+                    <div class="applied-coupon" id="appliedCoupon" style="display: none;">
+                        <span><i class="fas fa-check-circle"></i> <span id="appliedCouponCode"></span> applied</span>
+                        <button onclick="removeCoupon()" class="btn-remove-coupon">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="bill-summary">
+                <h3>Price Details</h3>
+                <div class="bill-row">
+                    <span>Price (<span id="itemCount">0</span> items)</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+                <div class="bill-row discount-row" id="discountRow" style="display: none;">
+                    <span>Coupon Discount</span>
+                    <span class="discount-amount" id="discountAmount">-₹0.00</span>
+                </div>
+                <div class="bill-row">
+                    <span>Delivery Charges</span>
+                    <span id="deliveryCharges">₹99.00</span>
+                </div>
+                <div class="bill-row">
+                    <span>GST (18%)</span>
+                    <span id="gstAmount">₹0.00</span>
+                </div>
+                <div class="bill-row total-row">
+                    <span>Total Amount</span>
+                    <span id="grandTotal">₹0.00</span>
+                </div>
+                <div class="savings-message" id="savingsMessage" style="display: none;">
+                    <i class="fas fa-check-circle"></i> You will save <span id="totalSavings">₹0</span> on this order
+                </div>
+                <button class="btn-checkout" onclick="checkout()">
+                    <i class="fas fa-lock"></i> Proceed to Checkout
+                </button>
+                <div class="secure-checkout">
+                    <i class="fas fa-shield-alt"></i> Safe and Secure Payments
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Men's Fashion</a></li>
+                        <li><a href="#">Women's Fashion</a></li>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Home & Living</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopLux. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
